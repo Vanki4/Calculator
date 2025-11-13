@@ -66,7 +66,8 @@ int main(int argc,char **argv) {
 	printans(ans,(argc-3)/3);
 	deshef(ans,(argc-3)/3,atoi(argv[argc-1]));
 	printres(ans,(argc-3)/3);
-	free(ans);	
+	free(ans);
+	printf("\n");	
 	return 0;
 }
 	
