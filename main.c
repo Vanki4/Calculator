@@ -6,7 +6,7 @@
 int main(int argc,char **argv) {
 	if (argc%3!=0) // (файл,флаг,ключ, и по три аргумента типа: число знак число)
 	{
-		printf("Недостаточно аргументов");
+		printf("Недостаточно аргументов\n");
 		return -1;
 	}
 	int stat = 1;
@@ -14,7 +14,7 @@ int main(int argc,char **argv) {
 	int *ans = malloc(sizeof(int)*(argc-3)/3);
 	if (ans == NULL)
 	{
-		printf("Нехватка памяти");
+		printf("Нехватка памяти\n");
 		return -2;
 	}
 	while (stat<=(argc-3))
@@ -25,7 +25,7 @@ int main(int argc,char **argv) {
 		}
 		if (strlen(argv[stat+1])>2)
 		{
-			printf("Неверный оператор");
+			printf("Неверный оператор\n");
 			return -1;
 		}
 		switch (argv[stat+1][0])
@@ -47,7 +47,7 @@ int main(int argc,char **argv) {
 				intans++;
 				break;
 			default:
-				printf("Неверный оператор");
+				printf("Неверный оператор\n");
 				stat=argc;
 				return -1;
 		}
@@ -55,12 +55,12 @@ int main(int argc,char **argv) {
 	}
 	if (strcmp(argv[argc-2],"-k")!=0)
 	{
-		printf("Неверный флаг");
+		printf("Неверный флаг\n");
 		return -1;
 	}
 	if (isNum(argv[argc-1])==0)
 	{
-		printf("Неверный параметр дешифрования");
+		printf("Неверный параметр дешифрования\n");
 		return -1;
 	}
 	printans(ans,(argc-3)/3);
